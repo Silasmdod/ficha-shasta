@@ -41,6 +41,7 @@ input[type=number]{width:64px}textarea{width:100%;min-height:90px}.r{display:fle
 :root{--bg:#e9e6f5;--pn:#f8f6ff;--tx:#17112b;--mu:#675f87;--bd:#cbc3e6;--ac:#5b34c4;--pv:#c4123f;--pe:#3f5fe0;--ig:#7b2fd8;--ok:#17946a}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080517;--pn:#110a26;--tx:#ece8ff;--mu:#9d93c9;--bd:#32226a;--ac:#a77bff;--pv:#e0174f;--pe:#5a7bff;--ig:#8b4dff;--ok:#35d4a6}}:root[data-theme="dark"]{--bg:#080517;--pn:#110a26;--tx:#ece8ff;--mu:#9d93c9;--bd:#32226a;--ac:#a77bff;--pv:#e0174f;--pe:#5a7bff;--ig:#8b4dff;--ok:#35d4a6}body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cg fill='none' stroke='%238b4dff' stroke-opacity='.2'%3E%3Ccircle cx='450' cy='450' r='120'/%3E%3Ccircle cx='450' cy='450' r='210'/%3E%3Ccircle cx='450' cy='450' r='310' stroke-dasharray='3 14'/%3E%3Ccircle cx='450' cy='450' r='430'/%3E%3C/g%3E%3Cg fill='none' stroke='%23e0174f' stroke-opacity='.16' stroke-width='2'%3E%3Cpath d='M40 130Q300 240 540 60'/%3E%3Cpath d='M360 880Q620 650 890 730'/%3E%3Cpath d='M0 570Q210 500 340 650'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat fixed,radial-gradient(ellipse at 50% 0,rgba(139,77,255,.32),transparent 60%) fixed,var(--bg)}h2{color:var(--ac)}button{background:linear-gradient(135deg,var(--pv),var(--ig));color:#fff}.c{box-shadow:0 0 22px rgba(139,77,255,.16)}.c::before{border-color:var(--pv)}.c::after{border-color:var(--ig)}.hab{border-left-color:var(--pv)}.fig{background:radial-gradient(ellipse at 50% 35%,rgba(139,77,255,.42),rgba(8,5,23,.94) 72%);box-shadow:inset 0 0 50px rgba(0,0,0,.8),0 0 18px rgba(139,77,255,.3)}.fig::after{background:linear-gradient(transparent,rgba(8,5,23,.92))}.tg{color:#fff}.mp{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}
 #gate{position:fixed;inset:0;z-index:50;background:rgba(8,5,23,.97);display:flex;align-items:center;justify-content:center;padding:16px}.gc{width:100%;max-width:380px;background:var(--pn);border:1px solid var(--bd);border-left:3px solid var(--ig);padding:22px;border-radius:6px;text-align:center}.gc h1{font-size:34px;margin-bottom:6px}.gc input{width:100%;margin:10px 0}#bar{display:none;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;padding:6px 12px;background:var(--pn);border-bottom:1px solid var(--bd);font-size:14px}#bar button{padding:2px 10px}
 #tabs{display:none;gap:6px;justify-content:center;padding:10px 12px 0}#tabs button{background:var(--pn);color:var(--tx);border:1px solid var(--bd)}#tabs button.on{background:linear-gradient(135deg,var(--pv),var(--ig));color:#fff;border-color:transparent}.cb{position:relative;height:22px;margin:5px 0;border:1px solid var(--bd);border-radius:11px;overflow:hidden;background:var(--bg)}.cb i{position:absolute;inset:0 auto 0 0;opacity:.85}.cb b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 16px 'Bebas Neue',Impact,sans-serif;letter-spacing:1px;color:#fff;text-shadow:0 0 3px #000}.ck{display:flex;flex-wrap:wrap;gap:4px}.ck span{background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:1px 6px;font-size:13px}
+.mi{position:absolute;top:10px;right:12px;width:56px;height:56px;border-radius:50%;border:2px solid #c9a15a;object-fit:cover}.mi+h2,.mi+h2+.mu{margin-right:68px}
 </style>
 </head>
 <body>
@@ -49,7 +50,7 @@ input[type=number]{width:64px}textarea{width:100%;min-height:90px}.r{display:fle
 <div id="tabs"><button id="tf">Minha ficha</button><button id="tc">Campanha <span id="tn"></span></button><button id="td">Dados</button></div>
 <div class="w" id="app" style="display:none"></div>
 <div class="w" id="camp" style="display:none"></div>
-<div class="w" id="dados" style="display:none"><div class="c full"><h2>Rolar dados</h2><div class="r" id="dq"></div><div class="r" style="margin-top:8px"><input id="dcmd" placeholder="/r 2d10+3   ·   /r 1d20+5 vantagem" style="flex:1;min-width:180px"><button id="dgo">Rolar</button></div><label class="mu" id="dol" style="display:none"><input type="checkbox" id="dox"> Rolagem oculta (só o mestre vê)</label><div class="mu" id="dm"></div></div><div class="c full"><h2>Rolagens da campanha</h2><div id="dl"></div></div></div>
+<div class="w" id="dados" style="display:none"><div class="c full"><h2>Rolar dados</h2><div class="r" id="dq"></div><div class="r" style="margin-top:8px"><input id="dcmd" placeholder="2d10+3   ·   1d20+5 vantagem   ·   d%" style="flex:1;min-width:180px"><button id="dgo">Rolar</button></div><label class="mu" id="dol" style="display:none"><input type="checkbox" id="dox"> Rolagem oculta (só o mestre vê)</label><div class="mu" id="dm"></div></div><div class="c full"><h2>Rolagens da campanha</h2><div id="dl"></div></div></div>
 <script>
 var K='shasta-ficha-v1',S;
 var SK=[['Atletismo','FOR'],['Acrobacia','DES'],['Furtividade','DES'],['Prestidigitação','DES'],['Feitiçaria','INT'],['História','INT'],['Investigação','INT'],['Ofício 1','INT'],['Ofício 2','INT'],['Tecnologia','INT'],['Teologia','INT'],['Direção','SAB'],['Intuição','SAB'],['Medicina','SAB'],['Ocultismo','SAB'],['Percepção','SAB'],['Sobrevivência','SAB'],['Enganação','PRE'],['Intimidação','PRE'],['Performance','PRE'],['Persuasão','PRE']];
@@ -158,7 +159,7 @@ R();il(function(){R()});try{navigator.storage.persist()}catch(e){}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,onSnapshot,addDoc,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,onSnapshot,addDoc,query,orderBy,limit,deleteDoc} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyDUKMrJQGidzCwF6gUMw3xlzBMtDQNUGKw",authDomain:"ficha-campanha.firebaseapp.com",projectId:"ficha-campanha",storageBucket:"ficha-campanha.firebasestorage.app",messagingSenderId:"614218265488",appId:"1:614218265488:web:cb6eb6fb1bb47f8355f915"});
 const auth=getAuth(app),fs=getFirestore(app),MESTRE='silasmdod@gmail.com',$=id=>document.getElementById(id);
 let user=null,code='',ready=false,tm=null,TAB='f',unsub=null,fichas=[];const abertos=new Set();
@@ -172,9 +173,9 @@ function tela(erro){if(unsub){unsub();unsub=null}
  $('gn').textContent=user.displayName||user.email;if(erro)$('ge').textContent=erro;$('gc').value=code;
  $('gb').onclick=()=>{const c=$('gc').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');if(c.length<4){$('ge').textContent='Código muito curto (mínimo 4 caracteres: letras, números, - ou _).';return}code=c;try{localStorage.setItem('shasta-code',c)}catch(e){}entrar()};
  $('gs').onclick=()=>signOut(auth)}
-function barra(){$('bar').innerHTML='<span>Jogador: <b id="bj"></b></span><span>Campanha: <b id="bc"></b></span><span class="mu" id="bs"></span><button class="g" id="bt">Trocar campanha</button><button class="g" id="bx">Sair</button>';
+function barra(){$('bar').innerHTML='<span>Jogador: <b id="bj"></b></span><span>Campanha: <b id="bc"></b></span><span class="mu" id="bs"></span><button class="g" id="bt">Trocar campanha</button><button class="g" id="bx">Sair</button><button class="g" id="bd">Excluir minha ficha</button>';
  $('bj').textContent=user.displayName||user.email;$('bc').textContent=code;
- $('bt').onclick=()=>{ready=false;code='';try{localStorage.removeItem('shasta-code')}catch(e){}tela()};$('bx').onclick=()=>{ready=false;signOut(auth)}}
+ $('bt').onclick=()=>{ready=false;code='';try{localStorage.removeItem('shasta-code')}catch(e){}tela()};$('bx').onclick=()=>{ready=false;signOut(auth)};$('bd').onclick=()=>confirma('Isso apaga a sua ficha desta campanha na nuvem, e os outros deixam de ver o seu personagem.',apagaMinha)}
 /*CAMP_START*/
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=x=>Number.isFinite(+x)?+x:0;
@@ -182,7 +183,7 @@ const M=(d,a)=>Math.floor((num((d.at||{})[a])-10)/2),H=d=>Math.floor(num(d.nv)/2
 const sg=n=>(n>=0?'+':'')+n;
 function bb(l,a,b,c){const p=num(b)>0?Math.max(0,Math.min(100,Math.round(100*num(a)/num(b)))):0;return '<div class="cb"><i style="width:'+p+'%;background:'+c+'"></i><b>'+l+' '+num(a)+' / '+num(b)+'</b></div>'}
 function card(f){const d=f.dados||{},o=abertos.has(f.id),at=['FOR','DES','CON','INT','SAB','PRE'];
- let h='<div class="c'+(o?' full':'')+'"><h2>'+esc(d.nome||f.nome||'Sem nome')+'</h2><div class="mu">'+esc(f.jogador||'')+' · Nível '+num(d.nv)+(d.esp?' · '+esc(d.esp):'')+'</div>'+bb('PV',d.pv,d.pvM,'var(--pv)')+bb('PE',d.pe,d.peM,'var(--pe)')+bb('Alma',d.ig,d.igM,'var(--ig)')+'<div class="mu">Defesa <b>'+(10+M(d,'DES')+H(d)+num(d.dX))+'</b>'+(num(d.tmp)?' · PV temp. '+num(d.tmp):'')+(num(d.pv)<=0?' · <b style="color:var(--pv)">caído</b>':'')+'</div><button class="g" style="margin-top:6px" data-o="'+esc(f.id)+'">'+(o?'Fechar ficha':'Ver ficha')+'</button>';
+ let h='<div class="c'+(o?' full':'')+'">'+(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f.mini||'')?'<img class="mi" src="'+f.mini+'" alt="">':'')+'<h2>'+esc(d.nome||f.nome||'Sem nome')+'</h2><div class="mu">'+esc(f.jogador||'')+' · Nível '+num(d.nv)+(d.esp?' · '+esc(d.esp):'')+'</div>'+bb('PV',d.pv,d.pvM,'var(--pv)')+bb('PE',d.pe,d.peM,'var(--pe)')+bb('Alma',d.ig,d.igM,'var(--ig)')+'<div class="mu">Defesa <b>'+(10+M(d,'DES')+H(d)+num(d.dX))+'</b>'+(num(d.tmp)?' · PV temp. '+num(d.tmp):'')+(num(d.pv)<=0?' · <b style="color:var(--pv)">caído</b>':'')+'</div><button class="g" style="margin-top:6px" data-o="'+esc(f.id)+'">'+(o?'Fechar ficha':'Ver ficha')+'</button>'+(typeof user!=='undefined'&&user&&user.email===MESTRE?' <button class="g" data-x="'+esc(f.id)+'">Excluir ficha</button>':'');
  if(o){h+='<div class="at" style="margin-top:8px">'+at.map(k=>'<div><small>'+k+'</small><b>'+sg(M(d,k))+'</b>'+num((d.at||{})[k])+'</div>').join('')+'</div>'
  +'<div class="mu" style="margin-top:6px">Iniciativa <b>'+sg(M(d,'DES')+num(d.iX))+'</b> · CD <b>'+(10+H(d)+M(d,d.tec||'INT')+B(d))+'</b> · Treinamento <b>+'+B(d)+'</b></div>'
  +'<h2 style="margin-top:8px">Perícias e resistências</h2><div class="ck">'+SK.concat(RS).map(s=>{const t=d.tre&&d.tre[s[0]];return '<span>'+(t?'★ ':'')+esc(s[0])+' '+sg(M(d,s[1])+H(d)+(t?B(d):0))+'</span>'}).join('')+'</div>'
@@ -198,9 +199,9 @@ function assina(){if(unsub)unsub();const us=[];unsub=()=>us.forEach(f=>f());us.p
 $('tf').onclick=()=>tab('f');$('tc').onclick=()=>tab('c');
 $('td').onclick=()=>tab('d');
 /*DADOS_START*/
-function rolaExpr(txt){let t=String(txt).trim().replace(/^\/(?:r|roll|rolar)\b\s*/i,'');
+function rolaExpr(txt){let t=String(txt).trim().replace(/^\/(?:r|roll|rolar)\b\s*/i,'').replace(/d%/gi,'d100');
  const m=/^((?:\d*d\d+|\d+)(?:\s*[+-]\s*(?:\d*d\d+|\d+))*)\s*(vantagem|vant|adv|desvantagem|desv|dis)?\s*(.*)$/i.exec(t);
- if(!m)return{erro:'Não entendi. Exemplos: /r 2d10+3  ·  /r 1d20+5 vantagem'};
+ if(!m)return{erro:'Não entendi. Exemplos: 2d10+3  ·  1d20+5 vantagem  ·  d%'};
  const expr=m[1].replace(/\s+/g,'').toLowerCase(),md=(m[2]||'').toLowerCase(),obs=m[3].trim().slice(0,80),tm=expr.match(/[+-]?(?:\d*d\d+|\d+)/g);
  let nd=0;for(const x of tm){const g=/^[+-]?(\d*)d(\d+)$/.exec(x);if(g){const q=g[1]===''?1:+g[1],f=+g[2];if(q<1||q>50||f<2||f>1000)return{erro:'Limites: até 50 dados por termo e dados de 2 a 1000 faces.'};nd+=q}}
  if(nd>100)return{erro:'Máximo de 100 dados por rolagem.'};
@@ -226,10 +227,20 @@ function rolaCmd(t){const r=rolaExpr(t);if(r.erro){$('dm').textContent=r.erro;re
 [4,6,8,10,12,20,100].forEach(n=>{const b=document.createElement('button');b.textContent='d'+n;b.className='g';b.onclick=()=>rolaCmd('1d'+n);$('dq').appendChild(b)});
 $('dgo').onclick=()=>{rolaCmd($('dcmd').value);$('dcmd').value=''};$('dcmd').onkeydown=e=>{if(e.key=='Enter')$('dgo').click()};
 
-$('camp').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;abertos.has(k)?abertos.delete(k):abertos.add(k);campR()};
+$('camp').onclick=e=>{const x=e.target.closest('[data-x]');if(x){const id=x.dataset.x,f=fichas.find(z=>z.id===id);confirma('Excluir a ficha de '+((f&&f.dados&&f.dados.nome)||'este jogador')+' e remover o jogador desta campanha?',()=>excluiOutro(id));return}const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;abertos.has(k)?abertos.delete(k):abertos.add(k);campR()};
+
+let thS='',thR='';
+function thumb(src){if(!src)return Promise.resolve('');if(src===thS)return Promise.resolve(thR);return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const z=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,96,96);thS=src;thR=c.toDataURL('image/jpeg',.7);res(thR)};im.onerror=()=>res('');im.src=src})}
+function confirma(msg,sim){gate('<h1>Tem certeza?</h1><p>'+esc(msg)+'</p><button id="cs">Sim, excluir</button><button class="g" id="cn">Cancelar</button>');$('cs').onclick=sim;$('cn').onclick=()=>gate('')}
+function falhaEx(){gate('<p>Não consegui excluir.</p><p class="mu">As regras novas do Firestore foram publicadas?</p><button id="cn">Voltar</button>');$('cn').onclick=()=>gate('')}
+async function apagaMinha(){gate('<p>Excluindo…</p>');try{await deleteDoc(doc(fs,'campanhas',code,'fichas',user.uid));ready=false;clearTimeout(tm);if(user.email!==MESTRE){window.S=blank();window.S._uid=user.uid;sv()}code='';try{localStorage.removeItem('shasta-code')}catch(e){}tela()}catch(e){console.error(e);falhaEx()}}
+async function excluiOutro(id){gate('<p>Excluindo…</p>');try{await setDoc(doc(fs,'campanhas',code,'excluidos',id),{por:user.uid,quando:serverTimestamp()});await deleteDoc(doc(fs,'campanhas',code,'fichas',id));gate('')}catch(e){console.error(e);falhaEx()}}
+function removido(){ready=false;gate('<h1>Removido</h1><p>O mestre removeu você desta campanha.</p><button id="gt">Trocar campanha</button><button class="g" id="gx">Sair</button>');$('gt').onclick=()=>{code='';try{localStorage.removeItem('shasta-code')}catch(e){}tela()};$('gx').onclick=()=>signOut(auth)}
+async function checaEx(){try{const ex=await getDoc(doc(fs,'campanhas',code,'excluidos',user.uid));if(ex.exists())removido()}catch(e){}}
 async function entrar(){
  gate('<p>Carregando a sua ficha…</p>');
  try{
+  const ex=await getDoc(doc(fs,'campanhas',code,'excluidos',user.uid));if(ex.exists()){removido();return}
   const ref=doc(fs,'campanhas',code,'fichas',user.uid),snap=await getDoc(ref);
   if(window.S._uid&&window.S._uid!==user.uid){window.S.img=window.S.bg=window.S.foto=''}
   if(snap.exists()){const keep={img:window.S.img,bg:window.S.bg,foto:window.S.foto};window.S=Object.assign(def(),snap.data().dados||{},keep)}
@@ -240,7 +251,7 @@ async function entrar(){
   $('gr').onclick=entrar;$('gt').onclick=()=>{code='';tela()};$('gx').onclick=()=>signOut(auth)}}
 window.cloudSave=function(){if(!ready)return;status('...');clearTimeout(tm);
  tm=setTimeout(async()=>{try{const c=JSON.parse(JSON.stringify(window.S));delete c.img;delete c.bg;delete c.foto;delete c.log;
-  await setDoc(doc(fs,'campanhas',code,'fichas',user.uid),{uid:user.uid,jogador:user.displayName||'',nome:c.nome||'',dados:c,atualizado:serverTimestamp()});status('ok')}catch(e){console.error(e);status('erro')}},1500)};
+  await setDoc(doc(fs,'campanhas',code,'fichas',user.uid),{uid:user.uid,jogador:user.displayName||'',nome:c.nome||'',mini:await thumb(window.S.foto),dados:c,atualizado:serverTimestamp()});status('ok')}catch(e){console.error(e);status('erro');if(e.code=='permission-denied')checaEx()}},1500)};
 onAuthStateChanged(auth,u=>{user=u;ready=false;if(!u||!code){tela()}else{entrar()}});
 </script>
 </body>
