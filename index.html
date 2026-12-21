@@ -46,9 +46,10 @@ input[type=number]{width:64px}textarea{width:100%;min-height:90px}.r{display:fle
 <body>
 <div id="gate"><div class="gc"><h1>Ficha de Campanha</h1><p>Conectando…</p><button id="off" style="display:none" onclick="document.getElementById('gate').style.display='none';document.getElementById('app').style.display=''">Usar só neste aparelho</button></div></div>
 <div id="bar"></div>
-<div id="tabs"><button id="tf">Minha ficha</button><button id="tc">Campanha <span id="tn"></span></button></div>
+<div id="tabs"><button id="tf">Minha ficha</button><button id="tc">Campanha <span id="tn"></span></button><button id="td">Dados</button></div>
 <div class="w" id="app" style="display:none"></div>
 <div class="w" id="camp" style="display:none"></div>
+<div class="w" id="dados" style="display:none"><div class="c full"><h2>Rolar dados</h2><div class="r" id="dq"></div><div class="r" style="margin-top:8px"><input id="dcmd" placeholder="/r 2d10+3   ·   /r 1d20+5 vantagem" style="flex:1;min-width:180px"><button id="dgo">Rolar</button></div><label class="mu" id="dol" style="display:none"><input type="checkbox" id="dox"> Rolagem oculta (só o mestre vê)</label><div class="mu" id="dm"></div></div><div class="c full"><h2>Rolagens da campanha</h2><div id="dl"></div></div></div>
 <script>
 var K='shasta-ficha-v1',S;
 var SK=[['Atletismo','FOR'],['Acrobacia','DES'],['Furtividade','DES'],['Prestidigitação','DES'],['Feitiçaria','INT'],['História','INT'],['Investigação','INT'],['Ofício 1','INT'],['Ofício 2','INT'],['Tecnologia','INT'],['Teologia','INT'],['Direção','SAB'],['Intuição','SAB'],['Medicina','SAB'],['Ocultismo','SAB'],['Percepção','SAB'],['Sobrevivência','SAB'],['Enganação','PRE'],['Intimidação','PRE'],['Performance','PRE'],['Persuasão','PRE']];
@@ -78,7 +79,7 @@ function cd(){return 10+hf()+md(S.tec)+bt()}
 function dfn(){return 10+md('DES')+hf()+S.dX}
 function d(n){return 1+Math.floor(Math.random()*n)}
 function tg(m){var e=document.createElement('div');e.className='tg';e.textContent=m;document.body.appendChild(e);setTimeout(function(){e.remove()},2200)}
-function lg(h){S.log.unshift(h);S.log=S.log.slice(0,40);sv();R()}
+function lg(h){S.log.unshift(h);S.log=S.log.slice(0,40);sv();R();if(window.publica)publica(h)}
 function d20(){var a=d(20);if(est()==3){var b=d(20);return{v:Math.min(a,b),t:a+'/'+b+' (desv.)'}}return{v:a,t:''+a}}
 function tst(nome,bon,cdv){var r=d20(),p=PEN[est()],tot=r.v+bon-p,cl=r.v==20?'cr':r.v==1?'fa':'';
 var s='<b>'+nome+'</b>: d20 <span class="'+cl+'">'+r.t+'</span> '+(bon>=0?'+':'')+bon+(p?' −'+p+' (alma)':'')+' = <b>'+tot+'</b>';
@@ -157,12 +158,12 @@ R();il(function(){R()});try{navigator.storage.persist()}catch(e){}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,onSnapshot,addDoc,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyDUKMrJQGidzCwF6gUMw3xlzBMtDQNUGKw",authDomain:"ficha-campanha.firebaseapp.com",projectId:"ficha-campanha",storageBucket:"ficha-campanha.firebasestorage.app",messagingSenderId:"614218265488",appId:"1:614218265488:web:cb6eb6fb1bb47f8355f915"});
 const auth=getAuth(app),fs=getFirestore(app),MESTRE='silasmdod@gmail.com',$=id=>document.getElementById(id);
 let user=null,code='',ready=false,tm=null,TAB='f',unsub=null,fichas=[];const abertos=new Set();
 try{code=localStorage.getItem('shasta-code')||''}catch(e){}
-function gate(h){$('gate').style.display=h?'flex':'none';if(h)$('gate').innerHTML='<div class="gc">'+h+'</div>';$('bar').style.display=h?'none':'flex';if(h){$('app').style.display='none';$('camp').style.display='none';$('tabs').style.display='none'}else tab(TAB)}
+function gate(h){$('gate').style.display=h?'flex':'none';if(h)$('gate').innerHTML='<div class="gc">'+h+'</div>';$('bar').style.display=h?'none':'flex';if(h){$('app').style.display='none';$('camp').style.display='none';$('dados').style.display='none';$('tabs').style.display='none'}else tab(TAB)}
 function status(t){const e=$('bs');if(e)e.textContent=t=='ok'?'salvo na nuvem ✓':t=='...'?'salvando…':'erro ao salvar ⚠'}
 function tela(erro){if(unsub){unsub();unsub=null}
  if(!user){gate('<h1>Ficha de Campanha</h1><p>Entre para acessar a sua ficha e a campanha.</p><button id="gl">Entrar com Google</button><p class="mu" id="ge"></p>');
@@ -192,9 +193,39 @@ function campR(){let h='<div class="c full"><h2>Campanha</h2><div class="mu">Có
  if(!fichas.length)h+='<div class="c full mu">Ninguém além de você entrou ainda. Passe o código da campanha para os amigos.</div>';
  fichas.slice().sort((a,b)=>String(a.jogador).localeCompare(String(b.jogador))).forEach(f=>h+=card(f));$('camp').innerHTML=h}
 /*CAMP_END*/
-function tab(t){TAB=t;$('app').style.display=t=='f'?'':'none';$('camp').style.display=t=='c'?'':'none';$('tabs').style.display='flex';$('tf').className=t=='f'?'on':'';$('tc').className=t=='c'?'on':'';if(t=='c')campR()}
-function assina(){if(unsub)unsub();unsub=onSnapshot(collection(fs,'campanhas',code,'fichas'),sn=>{fichas=[];sn.forEach(d=>{if(d.id!==user.uid)fichas.push({id:d.id,...d.data()})});$('tn').textContent=fichas.length?'('+fichas.length+')':'';if(TAB=='c')campR()},e=>{console.error(e);$('camp').innerHTML='<div class="c full">Não consegui carregar as fichas da campanha.</div>'})}
+function tab(t){TAB=t;[['f','app'],['c','camp'],['d','dados']].forEach(([k,id])=>{$(id).style.display=t==k?'':'none';$('t'+k).className=t==k?'on':''});$('tabs').style.display='flex';if(t=='c')campR();if(t=='d')dadosR()}
+function assina(){if(unsub)unsub();const us=[];unsub=()=>us.forEach(f=>f());us.push(onSnapshot(collection(fs,'campanhas',code,'fichas'),sn=>{fichas=[];sn.forEach(d=>{if(d.id!==user.uid)fichas.push({id:d.id,...d.data()})});$('tn').textContent=fichas.length?'('+fichas.length+')':'';if(TAB=='c')campR()},e=>{console.error(e);$('camp').innerHTML='<div class="c full">Não consegui carregar as fichas da campanha.</div>'}));assinaDados(us)}
 $('tf').onclick=()=>tab('f');$('tc').onclick=()=>tab('c');
+$('td').onclick=()=>tab('d');
+/*DADOS_START*/
+function rolaExpr(txt){let t=String(txt).trim().replace(/^\/(?:r|roll|rolar)\b\s*/i,'');
+ const m=/^((?:\d*d\d+|\d+)(?:\s*[+-]\s*(?:\d*d\d+|\d+))*)\s*(vantagem|vant|adv|desvantagem|desv|dis)?\s*(.*)$/i.exec(t);
+ if(!m)return{erro:'Não entendi. Exemplos: /r 2d10+3  ·  /r 1d20+5 vantagem'};
+ const expr=m[1].replace(/\s+/g,'').toLowerCase(),md=(m[2]||'').toLowerCase(),obs=m[3].trim().slice(0,80),tm=expr.match(/[+-]?(?:\d*d\d+|\d+)/g);
+ let nd=0;for(const x of tm){const g=/^[+-]?(\d*)d(\d+)$/.exec(x);if(g){const q=g[1]===''?1:+g[1],f=+g[2];if(q<1||q>50||f<2||f>1000)return{erro:'Limites: até 50 dados por termo e dados de 2 a 1000 faces.'};nd+=q}}
+ if(nd>100)return{erro:'Máximo de 100 dados por rolagem.'};
+ const um=()=>{let tot=0,det=[],nat=0;tm.forEach((x,i)=>{const sg=x[0]=='-'?-1:1,b=x.replace(/^[+-]/,''),g=/^(\d*)d(\d+)$/.exec(b);
+  if(g){const q=g[1]===''?1:+g[1],f=+g[2],rs=[];for(let k=0;k<q;k++)rs.push(1+Math.floor(Math.random()*f));tot+=sg*rs.reduce((a,c)=>a+c,0);det.push((sg<0?'−':(i?'+':''))+q+'d'+f+'['+rs.join(',')+']');if(i==0&&q==1&&f==20)nat=rs[0]}
+  else{tot+=sg*(+b);det.push((sg<0?'−':'+')+b)}});return{tot,det:det.join(' '),nat}};
+ let r=um(),tag='',ex='';
+ if(md){const adv=/^v/.test(md),r2=um();tag=' ('+(adv?'vantagem':'desvantagem')+')';ex=r.tot+' | '+r2.tot+' → ';r=adv?(r2.tot>r.tot?r2:r):(r2.tot<r.tot?r2:r)}
+ return{texto:(obs?obs+' — ':'')+expr+tag+': '+ex+r.det+' = '+r.tot+(r.nat==20?' — 20 natural!':r.nat==1?' — 1 natural':'')}}
+/*DADOS_END*/
+let rP=[],rO=[];
+function assinaDados(us){rP=[];rO=[];
+ us.push(onSnapshot(query(collection(fs,'campanhas',code,'rolagens'),orderBy('quando','desc'),limit(60)),sn=>{rP=sn.docs.map(d=>({id:d.id,...d.data()}));if(TAB=='d')dadosR()},e=>{console.error(e);$('dl').innerHTML='<span class="mu">Não consegui carregar as rolagens. As regras novas do Firestore foram publicadas?</span>'}));
+ if(user.email===MESTRE)us.push(onSnapshot(query(collection(fs,'campanhas',code,'ocultas'),orderBy('quando','desc'),limit(60)),sn=>{rO=sn.docs.map(d=>({id:d.id,oculta:1,...d.data()}));if(TAB=='d')dadosR()},e=>console.error(e)))}
+function dadosR(){const ms=x=>x.quando&&x.quando.toMillis?x.quando.toMillis():Date.now();
+ const l=rP.concat(rO).sort((a,b)=>ms(b)-ms(a)).slice(0,80);
+ $('dl').innerHTML=l.length?l.map(x=>'<div class="hab'+(x.uid===user.uid?' on':'')+'"><div class="mu">'+new Date(ms(x)).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · <b>'+esc(x.personagem||x.jogador)+'</b>'+(x.personagem&&x.jogador?' ('+esc(x.jogador)+')':'')+(x.oculta?' · <b style="color:var(--pv)">oculta</b>':'')+'</div><div>'+esc(x.texto).replace(/\n/g,'<br>')+'</div></div>').join(''):'<span class="mu">Nenhuma rolagem ainda.</span>';
+ $('dol').style.display=user.email===MESTRE?'':'none'}
+async function enviar(texto,oculta){const d={uid:user.uid,jogador:(user.displayName||'').slice(0,60),personagem:String(window.S.nome||'').slice(0,60),texto:String(texto).slice(0,600),quando:serverTimestamp()};
+ try{await addDoc(collection(fs,'campanhas',code,oculta?'ocultas':'rolagens'),d)}catch(e){console.error(e);tg('Não consegui enviar a rolagem')}}
+window.publica=function(h){if(!ready)return;const t=String(h).replace(/<br>/g,'\n').replace(/<[^>]+>/g,'');if(/d20|Dano:|CD \d|Portas da Morte|Dado de Vida/.test(t))enviar(t,false)};
+function rolaCmd(t){const r=rolaExpr(t);if(r.erro){$('dm').textContent=r.erro;return}$('dm').textContent='';enviar(r.texto,$('dox').checked&&user.email===MESTRE)}
+[4,6,8,10,12,20,100].forEach(n=>{const b=document.createElement('button');b.textContent='d'+n;b.className='g';b.onclick=()=>rolaCmd('1d'+n);$('dq').appendChild(b)});
+$('dgo').onclick=()=>{rolaCmd($('dcmd').value);$('dcmd').value=''};$('dcmd').onkeydown=e=>{if(e.key=='Enter')$('dgo').click()};
+
 $('camp').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;abertos.has(k)?abertos.delete(k):abertos.add(k);campR()};
 async function entrar(){
  gate('<p>Carregando a sua ficha…</p>');
